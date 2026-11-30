@@ -7,7 +7,7 @@
 <title>Кофейня для Егора</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Manrope:wght@400;600&family=Marck+Script&display=swap">
 <style>
-/* V10: приветственный экран (что это, как устроено, что ждет; до 1 января - отсчет), кнопка «?» вверху открывает его снова; в полночь окошки обновляются сами. V9: подпись Дианы от руки на карточке дня и на чеке (экран и картинка); надписи по времени суток по Москве (вверху и на доске мелом; ночью «Не спится, солнце?»), проверка ссылкой ?h=2. V8: 6 секретов (диско-шар, гитара, лампочки, доска для серфа, елка, вывеска), счетчик «Секреты N/6». V7: итоговая - без письма, «Волейбол». V6: исправлен звук кофемолки и кофемашины, кодовые слова Дианы. V5: как V4 + семья выглядывает из двери (день 7), кодовые слова пакетиков, новая кофемолка, чек года сохраняется картинкой, вопрос 5 = благодарности году. */
+/* V11: салют и поздравление за 7 штампов («Открой коробочку «Звезда»», повтор - в карте гостя); кнопка «?» по центру; отсчет до 1 января и в тестовом режиме; смена #test в адресе перезагружает страницу; тест хранит отметки отдельно (egor-cafe10t:), обычный режим - egor-cafe10:. V10: приветственный экран (что это, как устроено, что ждет; до 1 января - отсчет), кнопка «?» вверху открывает его снова; в полночь окошки обновляются сами. V9: подпись Дианы от руки на карточке дня и на чеке (экран и картинка); надписи по времени суток по Москве (вверху и на доске мелом; ночью «Не спится, солнце?»), проверка ссылкой ?h=2. V8: 6 секретов (диско-шар, гитара, лампочки, доска для серфа, елка, вывеска), счетчик «Секреты N/6». V7: итоговая - без письма, «Волейбол». V6: исправлен звук кофемолки и кофемашины, кодовые слова Дианы. V5: как V4 + семья выглядывает из двери (день 7), кодовые слова пакетиков, новая кофемолка, чек года сохраняется картинкой, вопрос 5 = благодарности году. */
 :root {
   --sky1:#575b73; --sky2:#6d6b78; --snow:#a1979e; --snow2:#aca2a8;
   --ink:#2f241d; --cream:#f4ead9; --gold:#e2b65c; --gold2:#b8862f; --paper:#f6eedf; --dark:#1d1612;
@@ -212,6 +212,16 @@ img { display:block; -webkit-user-drag:none; user-select:none; }
 .rcard .sig { display:block; height:max(34px, 8.5cqw); width:auto; margin:-2.4cqw 1cqw -1.2cqw auto; transform:rotate(-5deg); pointer-events:none; }
 .receipt .rsig { display:flex; align-items:center; gap:10px; margin-top:10px; font-weight:700; }
 .receipt .rsig img { height:52px; width:auto; transform:rotate(-4deg); }
+/* V11: кнопка «?» и салют за 7 штампов */
+.ib.help { width:36px; padding:0; justify-content:center; font:700 16px/1 var(--body); }
+.modal.win { z-index:40; background:rgba(12,9,20,.8); }
+#fw { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.win .lcard { position:relative; animation:zoomin .5s .4s both; }
+.win .lh b { font-size:32px; }
+.wmsg { font:italic 500 20px/1.3 var(--display); margin:0 0 12px; }
+.wbox { font:600 16px/1.35 var(--body); color:#8c3a2f; background:#efdfc2; border-radius:10px; padding:10px 12px; margin:0 0 14px; }
+.wbox b { font-size:1.08em; }
+#scFw { margin-left:6px; }
 /* V10: приветствие */
 .wel { position:fixed; inset:0; z-index:34; display:flex; padding:16px; box-sizing:border-box; background:rgba(20,14,11,.6); overflow:auto; animation:fade .7s ease; }
 .wel[hidden] { display:none !important; }
@@ -308,7 +318,7 @@ html, body { overflow:hidden; overflow:clip; }  /* искры елки не до
     <span class="hi" id="hi">Привет, Егор!</span>
     <div class="ctrls">
       <button class="ib" id="bAmb" type="button" aria-label="Фоновая музыка: переключить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg><span id="ambLab">Кофейня</span></button>
-      <button class="ib" id="bHelp" type="button" aria-label="Как устроена кофейня" style="font:600 16px var(--display);padding:0">?</button>
+      <button class="ib help" id="bHelp" type="button" aria-label="Как устроена кофейня">?</button>
       <button class="ib" id="bSnd" type="button" aria-pressed="true" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="sndWave" d="M17 9a4 4 0 0 1 0 6"/></svg></button>
     </div>
   </div>
@@ -339,7 +349,7 @@ html, body { overflow:hidden; overflow:clip; }  /* искры елки не до
   <div class="rbtns"><button class="rb" id="qSave" type="button">Записать в чек</button><button class="rb ghost" id="qClose" type="button">Потом</button></div></div></div>
 <div class="modal" id="rc" hidden><div class="receipt print" id="rcPaper"><pre id="rcBody"></pre><div class="rsig">Бариста: <img id="rcSig" alt="Подпись Дианы"></div>
   <div class="rbtns"><button class="rb" id="rcSave" type="button">Сохранить картинкой</button><button class="rb ghost" id="rcClose" type="button">Закрыть</button></div></div></div>
-<div class="modal" id="sc" hidden><div class="lcard"><div class="lh">Карта гостя<b>Семь чашек</b></div><div class="slots" id="slots"></div><p id="scMsg"></p><button class="rb" id="scClose" type="button">Закрыть</button></div></div>
+<div class="modal" id="sc" hidden><div class="lcard"><div class="lh">Карта гостя<b>Семь чашек</b></div><div class="slots" id="slots"></div><p id="scMsg"></p><button class="rb" id="scClose" type="button">Закрыть</button><button class="rb ghost" id="scFw" type="button" hidden>Салют ещё раз 🎆</button></div></div>
 <div class="modal" id="sx" hidden><div class="lcard"><div class="lh">Секреты кофейни<b>Семь чашек</b></div><ul class="slist" id="slist"></ul><p id="sxMsg"></p><button class="rb" id="sxClose" type="button">Закрыть</button></div></div>
 <div class="wel" id="wel" hidden><div class="wcard" role="dialog" aria-labelledby="welH">
   <div class="wk">Кофейня «Семь чашек» · 1–7 января</div>
@@ -356,6 +366,12 @@ html, body { overflow:hidden; overflow:clip; }  /* искры елки не до
   <div class="wfoot"><p class="wno">Пакетики заранее не открывай 😉</p><img class="wsig" id="wSig" alt="Подпись Дианы"></div>
   <button id="welGo" type="button">Войти в кофейню ☕</button>
 </div></div>
+<div class="modal win" id="win" hidden><canvas id="fw"></canvas><div class="lcard" role="dialog" aria-labelledby="winH">
+  <div class="lh">Карта гостя заполнена<b id="winH">Поздравляю, Егор! 🎉</b></div>
+  <div class="slots" id="winSlots"></div>
+  <p class="wmsg">Все семь чашек приготовлены - цель выполнена! Ты настоящий бариста.</p>
+  <p class="wbox" id="winBox"></p>
+  <button class="rb" id="winClose" type="button">Ура!</button></div></div>
 <div class="toast" id="toast" hidden></div>
 
 <script>
@@ -377,8 +393,10 @@ const $ = id => document.getElementById(id);
 const W = 1024, H = 1536;  // размер картинок фасада и интерьера; все координаты ниже - в их пикселях
 const P = (x0, y0, x1, y1) => `left:${x0 / W * 100}%;top:${y0 / H * 100}%;width:${(x1 - x0) / W * 100}%;height:${(y1 - y0) / H * 100}%`;
 const mode = location.hash === "#dates" ? "dates" : location.hash === "#test" ? "test" : MODE;
-const store = { get(k, d) { try { const v = localStorage.getItem("egor-cafe5:" + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
-                set(k, v) { try { localStorage.setItem("egor-cafe5:" + k, JSON.stringify(v)); } catch (e) {} } };
+const PFX = mode === "test" ? "egor-cafe10t:" : "egor-cafe10:";  // V11: отметки теста не попадают в обычный режим
+const store = { get(k, d) { try { const v = localStorage.getItem(PFX + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+                set(k, v) { try { localStorage.setItem(PFX + k, JSON.stringify(v)); } catch (e) {} } };
+addEventListener("hashchange", () => location.reload());  // V11: #test <-> обычный адрес без перезагрузки оставлял старый режим
 let opened = new Set(store.get("opened", [])), made = new Set(store.get("made", []));
 let soundOn = store.get("sound", true), ambKind = store.get("amb", "cafe");
 
@@ -717,8 +735,45 @@ function showStamps(newDay) {
   $("slots").innerHTML = [1, 2, 3, 4, 5, 6, 7].map(k => `<div class="slot${k === newDay ? " new" : ""}" aria-label="День ${k}${made.has(k) ? ", штамп есть" : ""}">${made.has(k) ? STAMP : k}</div>`).join("");
   const c = made.size;
   $("scMsg").textContent = c === 7 ? `Карта заполнена! Открой последнюю подарочную коробочку «${FINAL_CODE}».` : c ? `Штамп ${c} из 7. Собери все семь, и тебя ждет подарок.` : "Приготовь напиток дня и нажми «Приготовил ✓», чтобы получить штамп.";
+  $("scFw").hidden = c !== 7;
   $("sc").hidden = false; if (newDay) setTimeout(thump, 180);
 }
+/* ===== V11: САЛЮТ за 7 штампов: фанфары, хлопки, золотой снег, поздравление ===== */
+let fwRun = false;
+function pop(vol = .32) { if (!ac()) return; const t = AC.currentTime, sr = AC.sampleRate, b = AC.createBuffer(1, Math.floor(sr * .5), sr), d = b.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3);
+  const s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain(); s.buffer = b; f.type = "lowpass"; f.frequency.value = 700 + Math.random() * 1000; g.gain.value = vol;
+  s.connect(f).connect(g).connect(master); s.start(t); }
+function fanfare() { if (!ac()) return; const t = AC.currentTime;
+  [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5].forEach((fr, i) => { const o = AC.createOscillator(), g = AC.createGain(), st = t + i * .14 + (i > 3 ? .12 : 0);
+    o.type = "triangle"; o.frequency.value = fr; g.gain.setValueAtTime(0, st); g.gain.linearRampToValueAtTime(.22, st + .02); g.gain.exponentialRampToValueAtTime(.001, st + (i === 5 ? 1.3 : .4));
+    o.connect(g).connect(master); o.start(st); o.stop(st + 1.4); }); }
+function fireworks(cv) {
+  const x = cv.getContext("2d"), parts = [], rockets = [], t0 = performance.now(); let nextAt = 0;
+  const COLS = ["#ffd98a", "#e2b65c", "#ff7a6b", "#fbf2e0", "#8fd3c8", "#c9a0ff"];
+  const r0 = devicePixelRatio || 1; cv.width = cv.clientWidth * r0; cv.height = cv.clientHeight * r0; x.setTransform(r0, 0, 0, r0, 0, 0);
+  const W = cv.clientWidth, H = cv.clientHeight, many = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function launch() { rockets.push({ x: W * (.12 + Math.random() * .76), y: H + 8, vy: -(H * .012 + Math.random() * H * .004), ty: H * (.05 + Math.random() * .2), c: COLS[Math.floor(Math.random() * COLS.length)] }); }
+  function burst(r) { const n = many ? 80 : 30; for (let i = 0; i < n; i++) { const a = Math.random() * 6.283, sp = 1 + Math.random() * 3.4; parts.push({ x: r.x, y: r.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, c: Math.random() < .25 ? "#fff" : r.c }); } pop(); }
+  function frame(now) {
+    if (!fwRun) { x.clearRect(0, 0, W, H); return; }
+    if (now > nextAt) { launch(); if (now - t0 < 5000 && Math.random() < .45) launch(); nextAt = now + (now - t0 < 5000 ? 380 + Math.random() * 380 : 900 + Math.random() * 1100); }
+    x.globalCompositeOperation = "destination-out"; x.fillStyle = "rgba(0,0,0,.22)"; x.fillRect(0, 0, W, H); x.globalCompositeOperation = "lighter";
+    for (let i = rockets.length - 1; i >= 0; i--) { const r = rockets[i]; r.y += r.vy; x.globalAlpha = 1; x.fillStyle = r.c; x.beginPath(); x.arc(r.x, r.y, 2.2, 0, 6.283); x.fill(); if (r.y <= r.ty) { burst(r); rockets.splice(i, 1); } }
+    for (let i = parts.length - 1; i >= 0; i--) { const p = parts[i]; p.x += p.vx; p.y += p.vy; p.vy += .045; p.vx *= .985; p.vy *= .985; p.life -= .011;
+      if (p.life <= 0) { parts.splice(i, 1); continue; } x.globalAlpha = p.life; x.fillStyle = p.c; x.beginPath(); x.arc(p.x, p.y, 1.9, 0, 6.283); x.fill(); }
+    x.globalAlpha = 1; x.globalCompositeOperation = "source-over"; requestAnimationFrame(frame); }
+  requestAnimationFrame(frame);
+}
+function celebrate() {
+  $("sc").hidden = true;
+  $("winSlots").innerHTML = [1, 2, 3, 4, 5, 6, 7].map(k => `<div class="slot" aria-label="День ${k}, штамп есть">${STAMP}</div>`).join("");
+  $("winBox").innerHTML = `Открой последнюю подарочную коробочку <b>«${FINAL_CODE}»</b> ⭐`;
+  $("win").hidden = false; fwRun = false; requestAnimationFrame(() => { fwRun = true; fireworks($("fw")); });
+  fanfare(); setTimeout(() => play("bell", .6), 1100); goldUntil = performance.now() + 14000;
+}
+$("winClose").onclick = () => { $("win").hidden = true; fwRun = false; };
+$("scFw").onclick = celebrate;
 $("scClose").onclick = () => { $("sc").hidden = true; };
 $("cardBtn").onclick = () => showStamps(0);
 $("ovClose").onclick = () => { $("ov").hidden = true; seq++; timers.forEach(clearTimeout); refresh(); };
@@ -738,8 +793,8 @@ $("prev").onclick = () => $("track").scrollBy({ left: -$("track").clientWidth, b
 $("next").onclick = () => $("track").scrollBy({ left: $("track").clientWidth, behavior: "smooth" });
 $("rvClose").onclick = () => { $("rv").hidden = true; };
 $("made").onclick = () => { const on = !made.has(curN); on ? made.add(curN) : made.delete(curN); store.set("made", [...made]); $("made").setAttribute("aria-pressed", on ? "true" : "false");
-  refresh(); if (on) showStamps(curN); };
-document.addEventListener("keydown", e => { if (e.key !== "Escape") return; const top = ["sx", "sc", "rc", "qv"].find(id => !$(id).hidden); if (top) $(top).hidden = true; else if (!$("rv").hidden) $("rv").hidden = true; else if (!$("ov").hidden) $("ovClose").click(); else if (!$("fam").hidden) $("fam").hidden = true; });
+  refresh(); if (on) { showStamps(curN); if (made.size === 7) setTimeout(celebrate, 1500); } };
+document.addEventListener("keydown", e => { if (e.key !== "Escape") return; const top = ["win", "sx", "sc", "rc", "qv"].find(id => !$(id).hidden); if (top === "win") $("winClose").click(); else if (top) $(top).hidden = true; else if (!$("rv").hidden) $("rv").hidden = true; else if (!$("ov").hidden) $("ovClose").click(); else if (!$("fam").hidden) $("fam").hidden = true; });
 
 /* ===== V8: СЕКРЕТЫ КОФЕЙНИ (6 штук: 4 внутри, 2 на улице) ===== */
 const SECRETS = { disco: "Диско-шар", guitar: "Гитара", bulbs: "Лампочки", surf: "Доска для серфа", tree: "Елка у двери", sign: "Вывеска" };
@@ -815,7 +870,7 @@ function fxSign() { once("sign", 5200, () => { const s = $("sign"); s.classList.
 
 /* ===== V10: ПРИВЕТСТВИЕ. Первый вход - всегда; до 1 января (по датам) - при каждом входе, с отсчетом. Кнопка «?» - открыть снова ===== */
 function welCount() { const el = $("wCount");
-  if (mode !== "test" && today() < 1) { const m = Math.max(1, Math.ceil((START - 3 * 3600e3 - Date.now()) / 60000)), d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60), mm = m % 60;
+  if (today() < 1) { const m = Math.max(1, Math.ceil((START - 3 * 3600e3 - Date.now()) / 60000)), d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60), mm = m % 60;
     el.textContent = `Первое окошко откроется 1 января в 00:00 по Москве. Осталось: ${d ? d + " дн. " : ""}${h} ч ${mm} мин`; }
   else el.textContent = ""; }
 function showWel() { $("wSig").src = L.sig; welCount(); $("wel").hidden = false; }
